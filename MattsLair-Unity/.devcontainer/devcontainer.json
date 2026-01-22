@@ -1,0 +1,42 @@
+{
+  "name": "Matt's Lair VRChat",
+  "image": "mcr.microsoft.com/devcontainers/dotnet:1-8.0-bookworm",
+  "features": {
+    "ghcr.io/devcontainers/features/dotnet:1": {},
+    "ghcr.io/devcontainers/features/python:1": {
+      "version": "3.11"
+    },
+    "ghcr.io/devcontainers/features/git:1": {},
+    "ghcr.io/devcontainers/features/git-lfs:1": {}
+  },
+  "postCreateCommand": "echo 'Matt\\'s Lair development environment ready!' && dotnet --version",
+  "postStartCommand": "git config --global core.autocrlf input",
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "ms-dotnettools.csharp",
+        "github.copilot",
+        "unity.unity-debug",
+        "redhat.vscode-yaml",
+        "yzhang.markdown-all-in-one"
+      ],
+      "settings": {
+        "files.exclude": {
+          "**/.git": false,
+          "**/Library": true,
+          "**/Temp": true,
+          "**/obj": true,
+          "**/.vs": true
+        },
+        "editor.formatOnSave": true,
+        "editor.tabSize": 4,
+        "csharp.suppressDotnetInstallWarning": true
+      }
+    }
+  },
+  "remoteUser": "vscode",
+  "forwardPorts": [],
+  "portsAttributes": {},
+  "mounts": [],
+  "runArgs": []
+}
